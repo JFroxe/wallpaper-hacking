@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sending system data</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+      font-family: monospace;
+    }
+    .line {
+      position: absolute;
+      color: #00ff00;
+      white-space: nowrap;
+      animation: floatUp linear forwards;
+      text-shadow: 0 0 5px #0f0, 0 0 10px #0f0;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(100vh); opacity: 1; }
+      to { transform: translateY(-20vh); opacity: 0; }
+    }
+    /* Efecto glitch */
+    .glitch {
+      position: relative;
+      display: inline-block;
+    }
+    .glitch::before, .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      overflow: hidden;
+      color: #0f0;
+      clip: rect(0, 900px, 0, 0);
+      animation: glitchAnim 2s infinite linear alternate-reverse;
+    }
+    .glitch::before {
+      text-shadow: -2px 0 red;
+    }
+    .glitch::after {
+      text-shadow: 2px 0 blue;
+    }
+    @keyframes glitchAnim {
+      0% { clip: rect(0, 9999px, 0, 0); }
+      20% { clip: rect(10px, 9999px, 50px, 0); }
+      40% { clip: rect(30px, 9999px, 80px, 0); }
+      60% { clip: rect(60px, 9999px, 100px, 0); }
+      80% { clip: rect(20px, 9999px, 60px, 0); }
+      100% { clip: rect(0, 9999px, 0, 0); }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    const chars = "01<>[]{}#@$%&=+-*/ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    function randomText(len) {
+      return Array.from({length: len}, () => chars[Math.floor(Math.random()*chars.length)]).join('');
+    }
+
+    function spawnLine() {
+      const line = document.createElement("div");
+      line.className = "line glitch";
+      const size = 12 + Math.random()*24;
+      line.style.fontSize = size + "px";
+      line.style.left = Math.random()*window.innerWidth + "px";
+      line.style.animationDuration = (3 + Math.random()*5) + "s";
+      const txt = randomText(Math.floor(Math.random()*20)+5);
+      line.textContent = txt;
+      line.setAttribute("data-text", txt);
+      document.body.appendChild(line);
+      setTimeout(() => line.remove(), 8000);
+    }
+
+    setInterval(spawnLine, 200);
+  </script>
+</body>
+</html>
